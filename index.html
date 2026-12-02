@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ملاذ يارو</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       LUXURIOUS VELVETY MIDNIGHT-PLUM & DIGITAL-FEMININE AURORA THEME
+       ========================================================================== */
+    :root {
+      --bg-deep: #0b0715;
+      --bg-plum: #160c28;
+      --neon-rose: #ff4d94;
+      --orchid-violet: #b86bff;
+      --soft-turquoise: #5ce1e6;
+      --metallic-gold: #ffd86b;
+      --text-main: #ffffff;
+      --text-soft: #f5dcff;
+      --glass-bg: rgba(24, 13, 44, 0.62);
+      --glass-border: rgba(255, 130, 195, 0.34);
+      --glass-border-strong: rgba(255, 77, 148, 0.68);
+      --shadow-glow: 0 14px 44px rgba(255, 77, 148, 0.24), 0 6px 24px rgba(184, 107, 255, 0.26);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --transition-smooth: all 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: 'Tajawal', sans-serif;
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+
+    /* Ambient Backdrop */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 22% 15%, #231144 0%, #160c28 52%, #0b0715 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      will-change: transform;
+      opacity: 0.56;
+      mix-blend-mode: screen;
+      animation: auroraFloat 16s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 58vw;
+      height: 58vw;
+      max-width: 720px;
+      max-height: 720px;
+      top: -14%;
+      right: -10%;
+      background: radial-gradient(circle, #ff4d94, #b86bff 48%, transparent 72%);
+      animation-duration: 14s;
+    }
+
+    .orb-2 {
+      width: 54vw;
+      height: 54vw;
+      max-width: 660px;
+      max-height: 660px;
+      bottom: -15%;
+      left: -8%;
+      background: radial-gradient(circle, #b86bff, #5ce1e6 45%, transparent 72%);
+      animation-duration: 19s;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 46vw;
+      height: 46vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: 36%;
+      left: 26%;
+      background: radial-gradient(circle, rgba(255, 216, 107, 0.42), rgba(255, 77, 148, 0.38), transparent 72%);
+      animation-duration: 21s;
+      animation-delay: -8s;
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 148, 206, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 148, 206, 0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 92%);
+    }
+
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+      50% { transform: translate(-4%, 6%) scale(1.1) rotate(8deg); }
+      100% { transform: translate(5%, -4%) scale(0.96) rotate(-6deg); }
+    }
+
+    /* Global Touch Flower Burst & Particle Canvas (ALWAYS ON TOP, NEVER BLOCKS CLICKS) */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       2. ENTRY SCREEN OVERLAY (ZERO TEXT, LUMINOUS DIGITAL-FEMININE BUTTON)
+       ========================================================================== */
+    .entry-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #1d0f36 0%, #0b0715 80%);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.1s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), filter 1.1s ease;
+    }
+
+    .entry-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.6);
+      filter: blur(16px);
+      pointer-events: none;
+    }
+
+    .entry-portal-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+    }
+
+    .entry-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid rgba(92, 225, 230, 0.38);
+      box-shadow: 0 0 38px rgba(184, 107, 255, 0.32), inset 0 0 28px rgba(255, 77, 148, 0.25);
+      animation: spinSlow 18s linear infinite;
+      pointer-events: none;
+    }
+
+    .entry-ring-inner {
+      position: absolute;
+      inset: 22px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 216, 107, 0.55);
+      animation: spinReverse 14s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
+    .entry-btn {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 216, 107, 0.78);
+      background: linear-gradient(135deg, #ff4d94 0%, #b86bff 52%, #5ce1e6 100%);
+      box-shadow:
+        0 0 42px rgba(255, 77, 148, 0.72),
+        0 0 80px rgba(184, 107, 255, 0.52),
+        inset 0 0 24px rgba(255, 255, 255, 0.58);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      animation: portalPulse 3.2s ease-in-out infinite;
+    }
+
+    .entry-btn:hover {
+      transform: scale(1.09);
+      box-shadow:
+        0 0 58px rgba(255, 77, 148, 0.92),
+        0 0 110px rgba(92, 225, 230, 0.65),
+        inset 0 0 32px rgba(255, 255, 255, 0.78);
+    }
+
+    .entry-btn:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes portalPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* ==========================================================================
+       MAIN APP SHELL & SAFE-AREA PADDING FOR BOTTOM NAV
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 16px calc(108px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Centered Minimal Header ("ملاذ يارو" ONLY) */
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 24px;
+      margin-bottom: 22px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .brand-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.75rem, 4vw, 2.2rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, #ffffff, #ff99cc, #ffd86b, #5ce1e6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.4px;
+      text-align: center;
+      width: 100%;
+    }
+
+    /* Cute-Tech Pill Buttons */
+    .tech-pill-btn {
+      min-height: 46px;
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border-strong);
+      background: linear-gradient(135deg, rgba(255, 77, 148, 0.34), rgba(184, 107, 255, 0.38));
+      color: #ffffff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 20px rgba(255, 77, 148, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-pill-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      transform: translateX(100%);
+      transition: transform 0.6s ease;
+    }
+
+    .tech-pill-btn:hover::before {
+      transform: translateX(-100%);
+    }
+
+    .tech-pill-btn:hover {
+      transform: translateY(-2px);
+      border-color: #ffb3da;
+      box-shadow: 0 10px 28px rgba(255, 77, 148, 0.45);
+      background: linear-gradient(135deg, rgba(255, 77, 148, 0.52), rgba(184, 107, 255, 0.56));
+    }
+
+    .tech-pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* ==========================================================================
+       PAGES CONTAINER & GLASSMORPHIC CARDS
+       ========================================================================== */
+    .pages-container {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageEnter {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-glow);
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 10%;
+      left: 10%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(255, 166, 217, 0.72), transparent);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.85rem, 4.4vw, 2.6rem);
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      text-shadow: 0 2px 24px rgba(255, 77, 148, 0.45);
+    }
+
+    .section-desc {
+      color: var(--text-soft);
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       PAGE 1: WELCOME BOUQUET & BREATHING SANCTUARY
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .bouquet-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      min-height: 410px;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      height: 310px;
+      position: relative;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 50% 62%, rgba(255, 77, 148, 0.22), rgba(16, 8, 32, 0.58));
+      border: 1px solid rgba(255, 148, 206, 0.32);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    #bouquetCanvas, #gardenCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .palette-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 6, 30, 0.72);
+      border: 1px solid rgba(255, 166, 217, 0.42);
+      font-size: 0.82rem;
+      color: var(--metallic-gold);
+      pointer-events: none;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Calm Breathing Widget */
+    .breathing-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .breath-orb-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      display: grid;
+      place-items: center;
+      margin: 8px 0;
+    }
+
+    .breath-ring-outer {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 153, 209, 0.55);
+      animation: spinSlow 22s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .breath-orb {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffd6eb, #ff4d94 55%, #b86bff 100%);
+      box-shadow: 0 0 40px rgba(255, 77, 148, 0.68), inset 0 0 22px rgba(255, 255, 255, 0.55);
+      display: grid;
+      place-items: center;
+      transition: transform 4s ease-in-out, box-shadow 4s ease-in-out;
+    }
+
+    .breath-orb.inhale {
+      transform: scale(1.48);
+      box-shadow: 0 0 62px rgba(255, 77, 148, 0.88), inset 0 0 28px rgba(255, 255, 255, 0.72);
+    }
+
+    .breath-orb.hold {
+      transform: scale(1.48);
+      box-shadow: 0 0 65px rgba(255, 216, 107, 0.75), inset 0 0 30px rgba(255, 255, 255, 0.75);
+    }
+
+    .breath-orb.exhale {
+      transform: scale(0.95);
+      box-shadow: 0 0 32px rgba(184, 107, 255, 0.55), inset 0 0 18px rgba(255, 255, 255, 0.42);
+    }
+
+    .breath-label {
+      font-family: 'Amiri', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      min-height: 36px;
+    }
+
+    /* ==========================================================================
+       PAGE 2: INTERACTIVE PURRING CAT SANCTUARY
+       ========================================================================== */
+    .cat-sanctuary-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .cat-stage {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      padding: 20px 12px 10px;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at 50% 45%, rgba(255, 77, 148, 0.24), rgba(18, 7, 34, 0.62));
+      border: 1px solid rgba(255, 148, 206, 0.34);
+      cursor: pointer;
+      user-select: none;
+      transition: var(--transition-smooth);
+    }
+
+    .cat-stage:hover {
+      border-color: rgba(255, 105, 180, 0.75);
+      box-shadow: 0 0 42px rgba(255, 77, 148, 0.32);
+    }
+
+    .cat-svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.48));
+    }
+
+    .cat-body-breathe {
+      animation: catBreathe 4.2s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    .cat-tail-sway {
+      animation: tailSway 3.6s ease-in-out infinite alternate;
+      transform-origin: 255px 215px;
+    }
+
+    .cat-stage.purring .cat-ear-left {
+      animation: earTwitch 0.45s ease-in-out 2;
+      transform-origin: 132px 135px;
+    }
+
+    .cat-stage.purring .cat-ear-right {
+      animation: earTwitch 0.45s ease-in-out 0.12s 2;
+      transform-origin: 188px 135px;
+    }
+
+    @keyframes catBreathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.035); }
+    }
+
+    @keyframes tailSway {
+      0% { transform: rotate(-4deg); }
+      100% { transform: rotate(7deg); }
+    }
+
+    @keyframes earTwitch {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+
+    .cat-message-box {
+      max-width: 620px;
+      width: 100%;
+      padding: 20px 26px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 77, 148, 0.22), rgba(184, 107, 255, 0.24));
+      border: 1px solid rgba(255, 166, 217, 0.48);
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.22rem, 2.8vw, 1.45rem);
+      color: #ffffff;
+      min-height: 86px;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      box-shadow: 0 8px 26px rgba(255, 77, 148, 0.18);
+    }
+
+    .purr-counter-pill {
+      font-size: 0.88rem;
+      color: var(--metallic-gold);
+      background: rgba(255, 216, 107, 0.14);
+      border: 1px solid rgba(255, 216, 107, 0.38);
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       PAGE 3: INTERACTIVE UNLIMITED GARDEN
+       ========================================================================== */
+    .garden-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .garden-canvas-box {
+      width: 100%;
+      height: 410px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(180deg, rgba(22, 12, 40, 0.78) 0%, rgba(46, 15, 68, 0.88) 100%);
+      border: 1px solid rgba(255, 148, 206, 0.42);
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 46px rgba(255, 77, 148, 0.18);
+    }
+
+    .garden-counter-badge {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      padding: 6px 15px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 6, 28, 0.76);
+      border: 1px solid rgba(255, 166, 217, 0.38);
+      font-size: 0.85rem;
+      color: var(--metallic-gold);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       PAGE 4: 6 EMOJI FLIP CARDS
+       ========================================================================== */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .flip-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .flip-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flip-card {
+      height: 225px;
+      perspective: 1100px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1.5px solid rgba(255, 148, 206, 0.42);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, rgba(44, 18, 72, 0.86), rgba(22, 10, 42, 0.92));
+      box-shadow: 0 10px 28px rgba(255, 77, 148, 0.22);
+      transition: var(--transition-smooth);
+    }
+
+    .flip-card:hover .flip-front {
+      border-color: #ff85c0;
+      box-shadow: 0 14px 36px rgba(255, 77, 148, 0.38);
+    }
+
+    .card-emoji-only {
+      font-size: 3.6rem;
+      filter: drop-shadow(0 6px 18px rgba(255, 105, 180, 0.55));
+      transition: transform 0.35s ease;
+    }
+
+    .flip-card:hover .card-emoji-only {
+      transform: scale(1.12);
+    }
+
+    .flip-back {
+      background: linear-gradient(145deg, rgba(255, 77, 148, 0.42), rgba(184, 107, 255, 0.48));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transform: rotateY(180deg);
+      border-color: rgba(255, 216, 107, 0.65);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.72;
+      overflow-y: auto;
+      box-shadow: 0 12px 34px rgba(255, 77, 148, 0.34);
+    }
+
+    /* ==========================================================================
+       9. PAGE 5: THE GRAND FINALE (150 LAYERED TULIPS + RADIANT GOLDEN TEXT)
+       ========================================================================== */
+    .finale-section {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 86px 20px calc(105px + env(safe-area-inset-bottom, 0px));
+      overflow: hidden;
+    }
+
+    .finale-section.active {
+      display: flex;
+      animation: pageEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #finaleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 11;
+      pointer-events: none;
+    }
+
+    /* Message now has NO background — pure luminous text floating over the tulips */
+    .finale-text-backdrop {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      padding: 30px 26px;
+      background: none;
+      max-width: 900px;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .finale-gold-text {
+      font-family: 'Aref Ruqaa', 'Amiri', serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5.8vw, 3.85rem);
+      line-height: 1.7;
+      background: linear-gradient(180deg, #fff0a8 0%, #ffd166 50%, #e09f3e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 14px rgba(11, 7, 21, 0.95)) drop-shadow(0 0 26px rgba(255, 209, 102, 0.5));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Slow, elegant fade-in (soft blur resolving into focus) */
+    .finale-line {
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(8px);
+      animation: finaleLineReveal 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .finale-line:nth-child(1) { animation-delay: 2.2s; }
+    .finale-line:nth-child(2) { animation-delay: 5.4s; }
+    .finale-line:nth-child(3) { animation-delay: 8.6s; }
+
+    @keyframes finaleLineReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    /* ==========================================================================
+       4. FLOATING GLASSMORPHIC "NEXT" BAR (SMOOTH PAGE-TO-PAGE FLOW)
+       ========================================================================== */
+    .bottom-nav-bar {
+      position: fixed;
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      width: min(92vw, 420px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px 12px;
+      background: rgba(18, 10, 34, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 130, 195, 0.42);
+      border-radius: 30px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 77, 148, 0.24);
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.28);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-dot.active {
+      width: 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, #ff4d94, #ffd86b);
+      box-shadow: 0 0 12px rgba(255, 77, 148, 0.7);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .next-btn {
+      flex: 1;
+      width: auto;
+      min-height: 50px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 216, 107, 0.65);
+      background: linear-gradient(135deg, rgba(255, 77, 148, 0.55), rgba(184, 107, 255, 0.58));
+      color: #ffffff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 22px rgba(255, 77, 148, 0.38);
+    }
+
+    .next-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--metallic-gold);
+      transition: transform 0.35s ease;
+    }
+
+    .next-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255, 77, 148, 0.55);
+    }
+
+    .next-btn:hover svg {
+      transform: translateX(-4px);
+    }
+
+    .next-btn:active {
+      transform: scale(0.97);
+    }
+
+    .prev-btn {
+      flex: 0.8;
+      min-height: 50px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 130, 195, 0.5);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: var(--transition-smooth);
+    }
+
+    .prev-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--metallic-gold);
+      transition: transform 0.35s ease;
+    }
+
+    .prev-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: rgba(255, 77, 148, 0.2);
+      box-shadow: 0 8px 24px rgba(255, 77, 148, 0.35);
+    }
+
+    .prev-btn:hover:not(:disabled) svg {
+      transform: translateX(4px);
+    }
+
+    .prev-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .prev-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Small floating sound toggle */
+    .sound-toggle {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 130;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 130, 195, 0.5);
+      background: rgba(18, 10, 34, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: var(--transition-smooth);
+      box-shadow: 0 6px 20px rgba(255, 77, 148, 0.28);
+    }
+
+    .sound-toggle:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 520px) {
+      .glass-card { padding: 18px 14px; }
+      .top-bar { padding: 12px 14px; }
+      .tech-pill-btn { padding: 9px 15px; font-size: 0.88rem; }
+      .flip-card { height: 210px; }
+    }
+
+    /* ==========================================================================
+       MOTION LAYER
+       - Entrance (entry screen -> app): header drops, content rises, nav springs up
+       - PAGE transitions: lateral slide wipe (out to the right, in from the left)
+       - CARD transitions: vertical springy rise (staggered)
+       - MESSAGE transitions: scale "pop"
+       ========================================================================== */
+    body:not(.entered) .top-bar,
+    body:not(.entered) .pages-container,
+    body:not(.entered) .bottom-nav-bar,
+    body:not(.entered) .sound-toggle { opacity: 0; }
+
+    body.entered .top-bar { animation: dropIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.35s backwards; }
+    body.entered .pages-container { animation: riseIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s backwards; }
+    body.entered .bottom-nav-bar { animation: navRise 1s cubic-bezier(0.34, 1.4, 0.64, 1) 0.95s backwards; }
+    body.entered .sound-toggle { animation: fadeInSoft 0.8s ease 1.2s backwards; }
+
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(-40px) scale(0.95); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(54px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes navRise {
+      from { opacity: 0; transform: translateX(-50%) translateY(70px) scale(0.9); }
+      to { opacity: 1; transform: translateX(-50%); }
+    }
+    @keyframes fadeInSoft {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* PAGE transitions (lateral wipe) */
+    .page-section.active { animation: pageSlideIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .page-section.active.enter-back { animation: pageSlideBack 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    .page-section.active.leaving { animation: pageSlideOut 0.3s cubic-bezier(0.55, 0, 0.9, 0.4) both; }
+
+    @keyframes pageSlideIn {
+      from { opacity: 0; transform: translateX(-90px) scale(0.96); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pageSlideBack {
+      from { opacity: 0; transform: translateY(-70px) scale(1.06); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pageSlideOut {
+      from { opacity: 1; transform: none; }
+      to { opacity: 0; transform: translateX(90px) scale(0.96); }
+    }
+
+    /* Finale page: pure fade (no transform, keeps its fixed canvas stable) */
+    .finale-section.active { animation: finaleEnter 1.3s ease backwards; }
+    .finale-section.active.leaving { animation: finaleLeave 0.35s ease both; }
+    @keyframes finaleEnter { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes finaleLeave { from { opacity: 1; } to { opacity: 0; } }
+
+    /* CARD transitions (vertical springy rise, staggered) */
+    body.entered .page-section.active .section-header { animation: headerIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards; }
+    body.entered .page-section.active .glass-card { animation: cardRise 0.85s cubic-bezier(0.34, 1.35, 0.64, 1) 0.3s backwards; }
+    body.entered .page-section.active .hero-grid .glass-card:nth-child(2) { animation-delay: 0.48s; }
+    body.entered .page-section.active .flip-card {
+      animation: cardRise 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+      animation-delay: calc(var(--i, 0) * 85ms + 0.3s);
+    }
+    .flip-card:nth-child(1) { --i: 0; }
+    .flip-card:nth-child(2) { --i: 1; }
+    .flip-card:nth-child(3) { --i: 2; }
+    .flip-card:nth-child(4) { --i: 3; }
+    .flip-card:nth-child(5) { --i: 4; }
+    .flip-card:nth-child(6) { --i: 5; }
+
+    @keyframes headerIn {
+      from { opacity: 0; transform: translateY(-22px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(46px) scale(0.93); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* Card flip: springier than before */
+    .flip-card-inner { transition: transform 0.8s cubic-bezier(0.34, 1.3, 0.64, 1); }
+
+    /* MESSAGE transitions (scale pop) */
+    .msg-pop { animation: msgPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @keyframes msgPop {
+      0% { opacity: 0; transform: scale(0.86); }
+      55% { opacity: 1; }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .bump { animation: bump 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    @keyframes bump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+
+    /* Always-on gentle motion (compositor-only, lightweight) */
+    .brand-title { background-size: 220% 100%; animation: titleShimmer 8s ease-in-out infinite alternate; }
+    @keyframes titleShimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+    .section-title { animation: floatY 6s ease-in-out infinite; }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .hero-grid .glass-card:hover { transform: translateY(-5px); }
+  </style>
+</head>
+<body>
+
+  <!-- Main background music (place your file next to this HTML as music.mp3) -->
+  <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Luxurious Midnight-Plum Aurora Backdrop -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <!-- Global Touch Flower Burst & Ambient Particles Canvas (Active Across ALL Screens) -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- Sound toggle -->
+  <button type="button" class="sound-toggle" id="soundToggle" aria-label="كتم / تشغيل الصوت">🔊</button>
+
+  <!-- ========================================================================
+       ENTRY SCREEN (ZERO TEXT, LUMINOUS DIGITAL-FEMININE BUTTON)
+       ======================================================================== -->
+  <div class="entry-screen" id="entryScreen">
+    <div class="entry-portal-wrap">
+      <div class="entry-ring-outer"></div>
+      <div class="entry-ring-inner"></div>
+      <button type="button" class="entry-btn" id="enterSanctuaryBtn" aria-label="دخول">
+        <svg width="54" height="54" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 54V30" stroke="#FFF8E7" stroke-width="3" stroke-linecap="round"/>
+          <path d="M32 44C24 44 19 39 19 33C25 33 29 37 32 42" stroke="#FFF8E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 41C40 41 45 36 45 30C39 30 35 34 32 39" stroke="#FFF8E7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M32 32C21 32 18 20 22 11C26 15 29 18 32 13C35 18 38 15 42 11C46 20 43 32 32 32Z" fill="rgba(255,255,255,0.28)" stroke="#FFF0A8" stroke-width="2.8" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+
+    <!-- Top Centered Title Bar ONLY -->
+    <header class="top-bar">
+      <h1 class="brand-title">ملاذ يارو</h1>
+    </header>
+
+    <!-- 5-Page Container -->
+    <main class="pages-container">
+
+      <!-- ====================================================================
+           PAGE 1: ملاذ السكينة (ياهلا بيارو)
+           ==================================================================== -->
+      <section class="page-section active" id="page-0">
+        <div class="section-header">
+          <h2 class="section-title">ياهلا بيارو</h2>
+          <p class="section-desc">خدي استراحة قصيرة من كل شي</p>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Procedural Bouquet Canvas Card -->
+          <div class="glass-card bouquet-stage">
+            <div class="canvas-wrapper">
+              <div class="palette-badge" id="paletteNameBadge">🌷 توليب وردي متألق</div>
+              <canvas id="bouquetCanvas"></canvas>
+            </div>
+            <div class="controls-row">
+              <button type="button" id="rebloomBtn" class="tech-pill-btn">🌷 إعادة تفتح الباقة</button>
+              <button type="button" id="paletteBtn" class="tech-pill-btn">🎨 تغيير الألوان</button>
+            </div>
+          </div>
+
+          <!-- Calm Breathing Card -->
+          <div class="glass-card breathing-card">
+            <h3 style="font-family: 'Amiri', serif; font-size: 1.6rem;">تنفّسي بهدوء واطمئنان</h3>
+            <p style="color: var(--text-soft); font-size: 0.95rem;">
+              راقبي الدائرة المضيئة وخلي نفسك يمشي مع إيقاعها البطيء لثواني معدودة.
+            </p>
+
+            <div class="breath-orb-wrap">
+              <div class="breath-ring-outer"></div>
+              <div class="breath-orb" id="breathOrb">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 20V10M12 10C9 10 7 7.8 7 4.8C9 4.8 11 6.5 12 8C13 6.5 15 4.8 17 4.8C17 7.8 15 10 12 10Z" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="breath-label" id="breathLabel">اضغطي للبدء بالتنفس الهادئ</div>
+            <button type="button" id="breathToggleBtn" class="tech-pill-btn">✨ ابدئي التنفس الهادئ</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PAGE 2: ركن القطط (SLEEPING CAT SANCTUARY)
+           ==================================================================== -->
+      <section class="page-section" id="page-1">
+        <div class="section-header">
+          <h2 class="section-title">ركن القطط الهادئ</h2>
+          <p class="section-desc">المسي القطة لتسمعي صوت خرخرتها الدافئة</p>
+        </div>
+
+        <div class="glass-card cat-sanctuary-wrap">
+          <div class="purr-counter-pill" id="purrCounter">🐾 اضغطي على القطة لتظهري الرسالة التالية</div>
+
+          <div class="cat-stage" id="catStage" role="button" tabindex="0" aria-label="امسحي على القطة">
+            <svg class="cat-svg" viewBox="0 0 360 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffd86b" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#ffd86b" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="catFur" x1="90" y1="110" x2="260" y2="230" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffd6ff"/>
+                  <stop offset="50%" stop-color="#ff4d94"/>
+                  <stop offset="100%" stop-color="#b86bff"/>
+                </linearGradient>
+                <linearGradient id="catBelly" x1="120" y1="150" x2="220" y2="225" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#ffd1e8"/>
+                </linearGradient>
+              </defs>
+
+              <circle cx="275" cy="65" r="58" fill="url(#moonGlow)"/>
+              <path d="M282 32C264 36 252 53 255 72C258 91 275 103 294 100C280 96 270 83 271 67C272 52 276 40 282 32Z" fill="#ffd86b"/>
+              <ellipse cx="180" cy="226" rx="125" ry="18" fill="rgba(255, 77, 148, 0.28)"/>
+
+              <path class="cat-tail-sway" d="M245 205C278 205 296 184 286 168C278 156 260 165 266 178C271 188 258 194 242 194" stroke="url(#catFur)" stroke-width="14" stroke-linecap="round"/>
+
+              <g class="cat-body-breathe">
+                <path d="M105 198C105 156 142 136 188 138C234 140 258 168 254 202C251 218 225 224 180 224C132 224 105 215 105 198Z" fill="url(#catFur)"/>
+                <path d="M138 205C142 182 168 172 196 176C218 179 228 194 224 212C205 218 158 218 138 205Z" fill="url(#catBelly)" opacity="0.78"/>
+                <circle cx="156" cy="148" r="42" fill="url(#catFur)"/>
+
+                <g class="cat-ear-left">
+                  <path d="M122 126L116 90L146 112Z" fill="url(#catFur)"/>
+                  <path d="M124 121L120 98L140 113Z" fill="#ffd1e8"/>
+                </g>
+
+                <g class="cat-ear-right">
+                  <path d="M190 126L198 90L168 112Z" fill="url(#catFur)"/>
+                  <path d="M188 121L193 98L173 113Z" fill="#ffd1e8"/>
+                </g>
+
+                <path d="M135 147C140 153 148 153 152 147" stroke="#3b0764" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M164 147C169 153 177 153 181 147" stroke="#3b0764" stroke-width="2.6" stroke-linecap="round"/>
+
+                <ellipse cx="133" cy="157" rx="7.5" ry="4.2" fill="#ff4d94" opacity="0.65"/>
+                <ellipse cx="183" cy="157" rx="7.5" ry="4.2" fill="#ff4d94" opacity="0.65"/>
+
+                <path d="M155 155L161 155L158 159Z" fill="#ff4d94"/>
+                <path d="M152 162C155 165 158 162 158 160C158 162 161 165 164 162" stroke="#3b0764" stroke-width="2" stroke-linecap="round"/>
+
+                <path d="M124 152L104 148M124 158L104 160" stroke="#ffe4ff" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+                <path d="M192 152L212 148M192 158L212 160" stroke="#ffe4ff" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+
+                <ellipse cx="142" cy="216" rx="16" ry="9" fill="#ffffff"/>
+                <ellipse cx="184" cy="218" rx="16" ry="9" fill="#ffffff"/>
+              </g>
+
+              <circle cx="88" cy="214" r="9.5" fill="#ff4d94"/>
+              <circle cx="88" cy="214" r="4" fill="#ffd1e8"/>
+              <circle cx="104" cy="222" r="7.5" fill="#ff69b4"/>
+              <circle cx="268" cy="216" r="9.5" fill="#ff4d94"/>
+              <circle cx="268" cy="216" r="4" fill="#ffd1e8"/>
+              <circle cx="252" cy="223" r="7" fill="#ff85b3"/>
+            </svg>
+          </div>
+
+          <div class="cat-message-box" id="catMessageBox">
+            حتى القطط لما تحس بالضجة بتختار زاوية دافية ترتاح فيها.. حقك تاخدي مساحتك وتهدي
+          </div>
+
+          <button type="button" id="petCatBtn" class="tech-pill-btn">🐾 امسحي على القطة واسمعي خرخرتها</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PAGE 3: حديقة التوليب والبيبي روز
+           ==================================================================== -->
+      <section class="page-section" id="page-2">
+        <div class="section-header">
+          <h2 class="section-title">ازرعي الورد بحجم الزعل يلي بقلبك</h2>
+        </div>
+
+        <div class="glass-card garden-layout">
+          <div class="garden-canvas-box">
+            <canvas id="gardenCanvas"></canvas>
+            <div class="garden-counter-badge" id="gardenCountBadge">🌷 عدد الأزهار المزروعة: 0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PAGE 4: بطاقات الفخر (6 EMOJI FLIP CARDS)
+           ==================================================================== -->
+      <section class="page-section" id="page-3">
+        <div class="section-header">
+          <h2 class="section-title">اضغطي الكرت</h2>
+        </div>
+
+        <div class="flip-grid">
+          <!-- Card 1 -->
+          <div class="flip-card" data-card="1" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-emoji-only">🌷</span>
+              </div>
+              <div class="flip-face flip-back">
+                بعرف انها صعبة بس بعرف كمان انك قدها يا يارو انا واثق فيكي اكثر من اي اشي بالدنيا ودراستك رغم كل الضغط هو دليل على انك اقوى حد بالدنيا وفخوى فيكي اكثر من كلشي عالكوكب
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="flip-card" data-card="2" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-emoji-only">🐱</span>
+              </div>
+              <div class="flip-face flip-back">
+                مهما كانت الهموم على كتافك كبيرة رح نتقاسمها انا وانتي سوا اليوم وبكرا وبعده لانك صديقتي بالمرة قبل الحلوة مش بس صديقتي بالحلوة
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="flip-card" data-card="3" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-emoji-only">🌹</span>
+              </div>
+              <div class="flip-face flip-back">
+                انتي اشطر حد بالعالم كله ولا عاش ولا كان اي دكتور يقيم اشطر شطورة بالكوكب خاوة الاشطر خاااااوه
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="flip-card" data-card="4" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-emoji-only">✨</span>
+              </div>
+              <div class="flip-face flip-back">
+                بعرفك جد كمية الزعل والضغط يلي انتي فيها بس بدي تتاكدي انك مش لحالك حنعمل يلي علينا ونفسيتك اغلى من اغلى حد عالكوكب كلو
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="flip-card" data-card="5" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-emoji-only">👑</span>
+              </div>
+              <div class="flip-face flip-back">
+                بعمره ما حيكون فيديو انتي فيه سيء وبعمره ما حيكون عيب وكل لقطة بتكوني فيها حتكون حلوة كيف ما كانت فشكلك ما كان سيء ولا مضحك ولا حد بالدنيا بقدر يضحك عليكي او يقلل منك
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="flip-card" data-card="6" tabindex="0">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span class="card-emoji-only">💖</span>
+              </div>
+              <div class="flip-face flip-back">
+                بعيدا عن المزح ما حسمحلك يا يارو تزعلي لحالك وتكتئبي لحالك مو عكيفك زعلك زعلي وفرحك فرحي وغضبك غضبي😠وحنتقاسم كلشي انا وانتي
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           PAGE 5: THE GRAND FINALE (150 DEPTH-LAYERED TULIPS + GOLDEN MESSAGE)
+           ==================================================================== -->
+      <section class="finale-section" id="page-4">
+        <canvas id="finaleCanvas" aria-hidden="true"></canvas>
+        <div class="finale-text-backdrop">
+          <div class="finale-gold-text">
+            <span class="finale-line">انتي اقوى من كلشي</span>
+            <span class="finale-line">انا فخور فيكي كثير</span>
+            <span class="finale-line">يا اقوى وافضل صديقة بالعالم</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Smooth "Next" bar with progress dots -->
+    <nav class="bottom-nav-bar" aria-label="التنقل بين الصفحات">
+      <div class="nav-dots" aria-hidden="true">
+        <span class="nav-dot active"></span>
+        <span class="nav-dot"></span>
+        <span class="nav-dot"></span>
+        <span class="nav-dot"></span>
+        <span class="nav-dot"></span>
+      </div>
+      <div class="nav-buttons">
+        <button type="button" class="prev-btn" id="prevBtn" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+          <span>السابق</span>
+        </button>
+        <button type="button" class="next-btn" id="nextBtn">
+          <span id="nextBtnLabel">التالي</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M11 6l-6 6 6 6"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. AUDIO ENGINE
+          - Your own music track (music.mp3) is the PRIMARY audio.
+          - Piano + rain removed.
+          - Starts when the entry button is clicked, plays across pages 1–4.
+          - Fades out smoothly over 10 seconds when reaching Page 5.
+          - Tiny UI sounds (soft chime / cat purr) are kept as light accents.
+       ========================================================================== */
+    class AudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.music = document.getElementById('bgMusic');
+        this.musicVolume = 0.7;   // 70% volume
+        this.rate = 0.94;         // slightly slower tempo (pitch preserved)
+        this.music.defaultPlaybackRate = this.rate;
+        this.music.playbackRate = this.rate;
+        if ('preservesPitch' in this.music) this.music.preservesPitch = true;
+        if ('webkitPreservesPitch' in this.music) this.music.webkitPreservesPitch = true;
+        this.music.addEventListener('loadedmetadata', () => { this.music.playbackRate = this.rate; });
+        this.fadeTimer = null;
+        this.muted = false;
+      }
+
+      initContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      startMusic() {
+        clearInterval(this.fadeTimer);
+        this.music.volume = this.muted ? 0 : 0.7;
+        this.musicVolume = 0.7;
+        this.music.playbackRate = this.rate;
+        const p = this.music.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+
+      restartMusic() {
+        clearInterval(this.fadeTimer);
+        try { this.music.currentTime = 0; } catch (e) {}
+        this.startMusic();
+      }
+
+      // Smooth 10.0-second fade-out triggered when navigating to Page 5
+      fadeOutOverTenSeconds() {
+        clearInterval(this.fadeTimer);
+        const startVol = this.musicVolume;
+        const total = 10000;
+        const t0 = performance.now();
+        this.fadeTimer = setInterval(() => {
+          const k = Math.min(1, (performance.now() - t0) / total);
+          this.musicVolume = startVol * (1 - k);
+          this.music.volume = this.muted ? 0 : Math.max(0, this.musicVolume);
+          if (k >= 1) {
+            clearInterval(this.fadeTimer);
+            this.music.pause();
+          }
+        }, 50);
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        this.music.volume = this.muted ? 0 : Math.max(0, Math.min(1, this.musicVolume));
+        return this.muted;
+      }
+
+      playSoftChime(freq = 659.25, volume = 0.05) {
+        if (this.muted) return;
+        try {
+          this.initContext();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 1.9);
+        } catch (e) {}
+      }
+
+      // Independent Realistic Cat Purr Audio Node
+      playCatPurr() {
+        if (this.muted) return;
+        try {
+          this.initContext();
+          const now = this.ctx.currentTime;
+          const duration = 2.4;
+
+          const carrier = this.ctx.createOscillator();
+          carrier.type = 'triangle';
+          carrier.frequency.setValueAtTime(52, now);
+
+          const lfo = this.ctx.createOscillator();
+          lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(25, now);
+
+          const lfoGain = this.ctx.createGain();
+          lfoGain.gain.setValueAtTime(0.085, now);
+
+          const mainGain = this.ctx.createGain();
+          mainGain.gain.setValueAtTime(0.001, now);
+          mainGain.gain.linearRampToValueAtTime(0.17, now + 0.35);
+          mainGain.gain.setValueAtTime(0.17, now + duration - 0.5);
+          mainGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 180;
+
+          lfo.connect(lfoGain);
+          lfoGain.connect(mainGain.gain);
+
+          carrier.connect(filter);
+          filter.connect(mainGain);
+          mainGain.connect(this.ctx.destination);
+
+          carrier.start(now);
+          lfo.start(now);
+          carrier.stop(now + duration + 0.05);
+          lfo.stop(now + duration + 0.05);
+        } catch (e) {}
+      }
+    }
+
+    const audio = new AudioEngine();
+
+    document.getElementById('soundToggle').addEventListener('click', (e) => {
+      const muted = audio.toggleMute();
+      e.currentTarget.textContent = muted ? '🔇' : '🔊';
+    });
+
+    /* ==========================================================================
+       2. ENTRY SCREEN INTERACTION
+       ========================================================================== */
+    const entryScreen = document.getElementById('entryScreen');
+    const enterSanctuaryBtn = document.getElementById('enterSanctuaryBtn');
+
+    enterSanctuaryBtn.addEventListener('click', () => {
+      audio.startMusic();
+      document.body.classList.add('entered');
+      entryScreen.classList.add('hidden');
+    });
+
+    /* ==========================================================================
+       3. PROCEDURAL FLOWER DRAWING HELPERS
+       ========================================================================== */
+    let glowOn = true;
+
+    function drawClassicTulip(ctx, x, y, scale, colorMain, colorLight, tilt = 0, bloomProgress = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      const openFactor = 0.35 + 0.65 * bloomProgress;
+      ctx.scale(scale * bloomProgress, scale * bloomProgress);
+
+      // Left Petal
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.bezierCurveTo(-26 * openFactor, 4, -28 * openFactor, -28, -11 * openFactor, -42);
+      ctx.bezierCurveTo(-4, -30, -2, -12, 0, 6);
+      ctx.fillStyle = colorMain;
+      ctx.fill();
+
+      // Right Petal
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.bezierCurveTo(26 * openFactor, 4, 28 * openFactor, -28, 11 * openFactor, -42);
+      ctx.bezierCurveTo(4, -30, 2, -12, 0, 6);
+      ctx.fillStyle = colorMain;
+      ctx.fill();
+
+      // Center Luminous Petal
+      const grad = ctx.createLinearGradient(0, -48, 0, 8);
+      grad.addColorStop(0, colorLight);
+      grad.addColorStop(1, colorMain);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 8);
+      ctx.bezierCurveTo(-19 * openFactor, 4, -17 * openFactor, -34, 0, -48);
+      ctx.bezierCurveTo(17 * openFactor, -34, 19 * openFactor, 4, 0, 8);
+      ctx.fillStyle = grad;
+      ctx.shadowColor = colorMain;
+      ctx.shadowBlur = glowOn ? 12 : 0;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, 2);
+      ctx.quadraticCurveTo(-4, -20, 0, -40);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawParrotTulip(ctx, x, y, scale, colorMain, colorLight, tilt = 0, bloomProgress = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      ctx.scale(scale * bloomProgress, scale * bloomProgress);
+
+      for (let i = -2; i <= 2; i++) {
+        ctx.save();
+        ctx.rotate(i * 0.22);
+        const grad = ctx.createLinearGradient(0, -46, 0, 6);
+        grad.addColorStop(0, colorLight);
+        grad.addColorStop(1, colorMain);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 6);
+        ctx.bezierCurveTo(-16, -8, -18, -32, -8, -44);
+        ctx.lineTo(-3, -39);
+        ctx.lineTo(0, -47);
+        ctx.lineTo(3, -39);
+        ctx.lineTo(8, -44);
+        ctx.bezierCurveTo(18, -32, 16, -8, 0, 6);
+        ctx.fillStyle = grad;
+        ctx.shadowColor = colorMain;
+        ctx.shadowBlur = glowOn ? 10 : 0;
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    function drawPeonyTulip(ctx, x, y, scale, colorMain, colorLight, tilt = 0, bloomProgress = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      ctx.scale(scale * bloomProgress, scale * bloomProgress);
+
+      const angles = [-0.45, -0.25, 0.25, 0.45, -0.12, 0.12, 0];
+      angles.forEach((ang, idx) => {
+        ctx.save();
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.ellipse(0, -20, 13 - idx * 0.5, 24, 0, 0, Math.PI * 2);
+        ctx.fillStyle = idx % 2 === 0 ? colorMain : colorLight;
+        ctx.globalAlpha = 0.88;
+        ctx.fill();
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function drawBabyRose(ctx, x, y, radius, colorOuter, colorInner, bloomProgress = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      const r = radius * bloomProgress;
+      if (r <= 0.5) { ctx.restore(); return; }
+
+      ctx.shadowColor = colorOuter;
+      ctx.shadowBlur = glowOn ? 10 : 0;
+
+      const layers = 4;
+      for (let l = layers; l >= 1; l--) {
+        const layerR = (r * l) / layers;
+        const petals = l + 3;
+        for (let p = 0; p < petals; p++) {
+          const angle = (p * Math.PI * 2) / petals + l * 0.6;
+          const px = Math.cos(angle) * (layerR * 0.28);
+          const py = Math.sin(angle) * (layerR * 0.28);
+          ctx.beginPath();
+          ctx.arc(px, py, layerR * 0.72, 0, Math.PI * 2);
+          ctx.fillStyle = l % 2 === 0 ? colorOuter : colorInner;
+          ctx.fill();
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd86b';
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawBabyRoseCluster(ctx, x, y, scale, colorOuter, colorInner, bloomProgress = 1) {
+      drawBabyRose(ctx, x - 12 * scale, y + 6 * scale, 11 * scale, colorOuter, colorInner, bloomProgress);
+      drawBabyRose(ctx, x + 13 * scale, y + 4 * scale, 10 * scale, colorInner, colorOuter, bloomProgress);
+      drawBabyRose(ctx, x, y - 9 * scale, 13 * scale, colorOuter, colorInner, bloomProgress);
+    }
+
+    function drawStarlightBlossom(ctx, x, y, scale, colorOuter, colorInner, bloomProgress = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale * bloomProgress, scale * bloomProgress);
+      ctx.shadowColor = colorOuter;
+      ctx.shadowBlur = glowOn ? 12 : 0;
+
+      const petals = 6;
+      for (let i = 0; i < petals; i++) {
+        ctx.rotate((Math.PI * 2) / petals);
+        ctx.beginPath();
+        ctx.ellipse(0, -14, 6.5, 14, 0, 0, Math.PI * 2);
+        ctx.fillStyle = i % 2 === 0 ? colorOuter : colorInner;
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffd86b';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    /* ==========================================================================
+       4. GLOBAL TOUCH FLOWER BURST + AMBIENT PARTICLES (EVERY SCREEN & PAGE)
+       ========================================================================== */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const aCtx = ambientCanvas.getContext('2d');
+    let bokehParticles = [];
+    let touchBlooms = [];
+
+    function resizeAmbientCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      ambientCanvas.width = window.innerWidth * dpr;
+      ambientCanvas.height = window.innerHeight * dpr;
+      aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initBokeh() {
+      bokehParticles = [];
+      const count = Math.min(30, Math.floor(window.innerWidth / 34));
+      const colors = ['#ff4d94', '#b86bff', '#5ce1e6', '#ffd86b', '#ff99cc'];
+      for (let i = 0; i < count; i++) {
+        bokehParticles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 2.6 + 1.2,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -Math.random() * 0.42 - 0.12,
+          alpha: Math.random() * 0.58 + 0.24,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+
+    function spawnTouchBloom(x, y) {
+      const palettes = [
+        ['#ff4d94', '#ffc2e2'],
+        ['#b86bff', '#f0d6ff'],
+        ['#5ce1e6', '#d8f8ff'],
+        ['#ffd86b', '#fff5cc'],
+        ['#ff69b4', '#ffe0f0']
+      ];
+
+      // Spawn a rich multi-flower burst (1 central tulip + 2 baby's breath blossoms + floating petals)
+      const mainPal = palettes[Math.floor(Math.random() * palettes.length)];
+      touchBlooms.push({
+        x,
+        y,
+        kind: 'tulip',
+        colorMain: mainPal[0],
+        colorLight: mainPal[1],
+        tilt: (Math.random() - 0.5) * 0.45,
+        age: 0,
+        maxAge: 34,
+        vx: 0,
+        vy: -0.75
+      });
+
+      for (let i = 0; i < 2; i++) {
+        const subPal = palettes[(i + 1) % palettes.length];
+        const angle = (i === 0 ? -0.7 : 0.7) + (Math.random() - 0.5) * 0.4;
+        touchBlooms.push({
+          x: x + (i === 0 ? -16 : 16),
+          y: y + 8,
+          kind: 'babyRose',
+          colorMain: subPal[0],
+          colorLight: subPal[1],
+          tilt: angle,
+          age: 0,
+          maxAge: 32,
+          vx: Math.sin(angle) * 0.55,
+          vy: -0.95
+        });
+      }
+
+      for (let i = 0; i < 5; i++) {
+        const ang = (Math.PI * 2 * i) / 5 + Math.random() * 0.4;
+        bokehParticles.push({
+          x,
+          y,
+          r: 2.3,
+          vx: Math.cos(ang) * 1.2,
+          vy: Math.sin(ang) * 1.2 - 0.45,
+          alpha: 0.5,
+          color: i % 2 === 0 ? '#ffd86b' : '#ff4d94',
+          ephemeral: true
+        });
+      }
+    }
+
+    function animateAmbient() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      aCtx.clearRect(0, 0, w, h);
+      glowOn = false;
+
+      for (let i = 0; i < bokehParticles.length; i++) {
+        const p = bokehParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.ephemeral) {
+          p.alpha -= 0.05;
+        } else {
+          if (p.y < -10) p.y = h + 10;
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+        }
+
+        if (p.alpha <= 0) {
+          bokehParticles.splice(i, 1);
+          i--;
+          continue;
+        }
+
+        if (!p.ephemeral) {
+          for (let j = i + 1; j < bokehParticles.length; j++) {
+            const p2 = bokehParticles[j];
+            if (p2.ephemeral) continue;
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 115) {
+              aCtx.beginPath();
+              aCtx.moveTo(p.x, p.y);
+              aCtx.lineTo(p2.x, p2.y);
+              aCtx.strokeStyle = `rgba(255, 105, 180, ${(1 - dist / 115) * 0.14})`;
+              aCtx.lineWidth = 0.8;
+              aCtx.stroke();
+            }
+          }
+        }
+
+        const pa = Math.max(0, p.alpha);
+        aCtx.fillStyle = p.color;
+        aCtx.globalAlpha = pa;
+        aCtx.beginPath();
+        aCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        aCtx.fill();
+        aCtx.globalAlpha = pa * 0.25;
+        aCtx.beginPath();
+        aCtx.arc(p.x, p.y, p.r * 2.6, 0, Math.PI * 2);
+        aCtx.fill();
+        aCtx.globalAlpha = 1;
+      }
+
+      for (let i = touchBlooms.length - 1; i >= 0; i--) {
+        const b = touchBlooms[i];
+        b.age++;
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.age >= b.maxAge) {
+          touchBlooms.splice(i, 1);
+          continue;
+        }
+        const progress = b.age < 8 ? b.age / 8 : 1;
+        const fade = b.age > b.maxAge - 20 ? (b.maxAge - b.age) / 20 : 1;
+        aCtx.save();
+        aCtx.globalAlpha = fade * 0.4;
+        if (b.kind === 'tulip') {
+          drawClassicTulip(aCtx, b.x, b.y, 0.56, b.colorMain, b.colorLight, b.tilt, progress);
+        } else {
+          drawBabyRose(aCtx, b.x, b.y, 10, b.colorMain, b.colorLight, progress);
+        }
+        aCtx.restore();
+      }
+
+      requestAnimationFrame(animateAmbient);
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      spawnTouchBloom(e.clientX, e.clientY);
+    });
+
+    /* ==========================================================================
+       5. PAGE 1: PROCEDURAL BOUQUET (10 PALETTES + DISTINCT REBLOOM/COLOR BUTTONS)
+       ========================================================================== */
+    const bouquetCanvas = document.getElementById('bouquetCanvas');
+    const bCtx = bouquetCanvas.getContext('2d');
+    const paletteNameBadge = document.getElementById('paletteNameBadge');
+    let bouquetProgress = 0.05;
+    let bouquetPaletteIndex = 0;
+    let bouquetDirty = true;
+
+    const bouquetPalettes = [
+      { name: '🌷 توليب وردي متألق', tulip1: ['#ff4d94', '#ffc2e2'], tulip2: ['#b86bff', '#f8bbd0'], rose: ['#ff5c8a', '#ffe5ec'] },
+      { name: '🧡 توليب مرجاني دافئ', tulip1: ['#ff5e62', '#ff9966'], tulip2: ['#ff758f', '#ffd6e0'], rose: ['#ffd86b', '#fff3b0'] },
+      { name: '💜 توليب لافندر ملكي', tulip1: ['#9d4edd', '#e0aaff'], tulip2: ['#b86bff', '#f3d5ff'], rose: ['#ff69b4', '#ffe0f0'] },
+      { name: '❤️ توليب ياقوتي مخملي', tulip1: ['#e63946', '#ffccd5'], tulip2: ['#ff4d6d', '#fff0f3'], rose: ['#ff8fa3', '#ffffff'] },
+      { name: '💛 توليب ذهبي مشرق', tulip1: ['#ffd86b', '#fefae0'], tulip2: ['#fb8500', '#ffedd8'], rose: ['#ff6b9d', '#ffe5ec'] },
+      { name: '🩵 توليب فيروزي حالم', tulip1: ['#5ce1e6', '#e0fbfc'], tulip2: ['#b86bff', '#f3d5ff'], rose: ['#ff4d94', '#ffe5ec'] },
+      { name: '💖 توليب فوشيا نيون', tulip1: ['#f72585', '#ffccd5'], tulip2: ['#b5179e', '#f8ad9d'], rose: ['#7209b7', '#e0aaff'] },
+      { name: '🍑 توليب خوخي ساحر', tulip1: ['#ff7b54', '#ffd56b'], tulip2: ['#ff9b85', '#fff1e6'], rose: ['#ee6055', '#ffd6ba'] },
+      { name: '👑 توليب روز جولد', tulip1: ['#e07a5f', '#f4f1de'], tulip2: ['#f28482', '#f7ede2'], rose: ['#f5cac3', '#ffffff'] },
+      { name: '🌌 توليب أوركيد سحري', tulip1: ['#d90429', '#ff758f'], tulip2: ['#8338ec', '#ffd86b'], rose: ['#ff006e', '#ffccd5'] }
+    ];
+
+    function resizeBouquetCanvas() {
+      const rect = bouquetCanvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      bouquetCanvas.width = rect.width * dpr;
+      bouquetCanvas.height = rect.height * dpr;
+      bCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bouquetDirty = true;
+    }
+
+    function renderBouquet() {
+      if (currentPage !== 0 || document.hidden || (bouquetProgress >= 1 && !bouquetDirty)) {
+        requestAnimationFrame(renderBouquet);
+        return;
+      }
+      bouquetDirty = false;
+      glowOn = true;
+      const rect = bouquetCanvas.parentElement.getBoundingClientRect();
+      const w = rect.width || 400;
+      const h = rect.height || 310;
+      bCtx.clearRect(0, 0, w, h);
+
+      if (bouquetProgress < 1) {
+        bouquetProgress = Math.min(1, bouquetProgress + 0.018);
+      }
+
+      const cx = w / 2;
+      const baseY = h - 22;
+      const pal = bouquetPalettes[bouquetPaletteIndex];
+
+      const stems = [
+        { tx: cx - 72, ty: h * 0.34, cpX: cx - 44, cpY: h * 0.65, type: 'tulip', c: pal.tulip1, tilt: -0.25 },
+        { tx: cx + 72, ty: h * 0.34, cpX: cx + 44, cpY: h * 0.65, type: 'tulip', c: pal.tulip1, tilt: 0.25 },
+        { tx: cx - 30, ty: h * 0.24, cpX: cx - 18, cpY: h * 0.6, type: 'tulip', c: pal.tulip2, tilt: -0.1 },
+        { tx: cx + 32, ty: h * 0.25, cpX: cx + 18, cpY: h * 0.6, type: 'tulip', c: pal.tulip2, tilt: 0.12 },
+        { tx: cx, ty: h * 0.19, cpX: cx, cpY: h * 0.58, type: 'tulip', c: pal.tulip1, tilt: 0 },
+        { tx: cx - 98, ty: h * 0.48, cpX: cx - 58, cpY: h * 0.74, type: 'rose', c: pal.rose, r: 16 },
+        { tx: cx + 98, ty: h * 0.48, cpX: cx + 58, cpY: h * 0.74, type: 'rose', c: pal.rose, r: 16 },
+        { tx: cx - 48, ty: h * 0.45, cpX: cx - 26, cpY: h * 0.72, type: 'rose', c: pal.rose, r: 14 },
+        { tx: cx + 48, ty: h * 0.45, cpX: cx + 26, cpY: h * 0.72, type: 'rose', c: pal.rose, r: 14 }
+      ];
+
+      stems.forEach((s) => {
+        const curX = cx + (s.tx - cx) * bouquetProgress;
+        const curY = baseY + (s.ty - baseY) * bouquetProgress;
+
+        bCtx.beginPath();
+        bCtx.moveTo(cx, baseY);
+        bCtx.quadraticCurveTo(s.cpX, s.cpY, curX, curY);
+        bCtx.strokeStyle = 'rgba(110, 231, 183, 0.8)';
+        bCtx.lineWidth = 3.2;
+        bCtx.lineCap = 'round';
+        bCtx.stroke();
+      });
+
+      bCtx.save();
+      bCtx.fillStyle = 'rgba(52, 211, 153, 0.38)';
+      bCtx.beginPath();
+      bCtx.moveTo(cx, baseY - 12);
+      bCtx.quadraticCurveTo(cx - 78, baseY - 88, cx - 94, baseY - 140);
+      bCtx.quadraticCurveTo(cx - 36, baseY - 98, cx, baseY - 12);
+      bCtx.fill();
+
+      bCtx.beginPath();
+      bCtx.moveTo(cx, baseY - 12);
+      bCtx.quadraticCurveTo(cx + 78, baseY - 88, cx + 94, baseY - 140);
+      bCtx.quadraticCurveTo(cx + 36, baseY - 98, cx, baseY - 12);
+      bCtx.fill();
+      bCtx.restore();
+
+      stems.forEach((s) => {
+        const curX = cx + (s.tx - cx) * bouquetProgress;
+        const curY = baseY + (s.ty - baseY) * bouquetProgress;
+        if (s.type === 'tulip') {
+          drawClassicTulip(bCtx, curX, curY, 0.98, s.c[0], s.c[1], s.tilt, bouquetProgress);
+        } else {
+          drawBabyRose(bCtx, curX, curY, s.r, s.c[0], s.c[1], bouquetProgress);
+        }
+      });
+
+      bCtx.save();
+      bCtx.beginPath();
+      bCtx.ellipse(cx, baseY - 16, 24, 7.5, 0, 0, Math.PI * 2);
+      bCtx.fillStyle = pal.tulip1[0];
+      bCtx.fill();
+      bCtx.strokeStyle = '#ffd86b';
+      bCtx.lineWidth = 1.6;
+      bCtx.stroke();
+      bCtx.restore();
+
+      requestAnimationFrame(renderBouquet);
+    }
+
+    document.getElementById('rebloomBtn').addEventListener('click', () => {
+      bouquetProgress = 0.04;
+      audio.playSoftChime(783.99, 0.045);
+    });
+
+    document.getElementById('paletteBtn').addEventListener('click', () => {
+      bouquetPaletteIndex = (bouquetPaletteIndex + 1) % bouquetPalettes.length;
+      bouquetProgress = 1;
+      bouquetDirty = true;
+      paletteNameBadge.textContent = bouquetPalettes[bouquetPaletteIndex].name;
+      audio.playSoftChime(880, 0.045);
+    });
+
+    // Breathing Exercise Logic
+    let isBreathing = false;
+    let breathInterval = null;
+    const breathOrb = document.getElementById('breathOrb');
+    const breathLabel = document.getElementById('breathLabel');
+    const breathToggleBtn = document.getElementById('breathToggleBtn');
+
+    function runBreathCycle() {
+      breathOrb.className = 'breath-orb inhale';
+      breathLabel.textContent = 'شهيق عميق وهادئ... (٤ ثوانٍ)';
+      audio.playSoftChime(523.25, 0.025);
+
+      setTimeout(() => {
+        if (!isBreathing) return;
+        breathOrb.className = 'breath-orb hold';
+        breathLabel.textContent = 'احتفظي بالهدوء داخل قلبك...';
+      }, 4000);
+
+      setTimeout(() => {
+        if (!isBreathing) return;
+        breathOrb.className = 'breath-orb exhale';
+        breathLabel.textContent = 'زفير بطيء يأخذ كل التعب...';
+        audio.playSoftChime(392.00, 0.025);
+      }, 6500);
+    }
+
+    breathToggleBtn.addEventListener('click', () => {
+      isBreathing = !isBreathing;
+      if (isBreathing) {
+        breathToggleBtn.textContent = '⏸ إيقاف التمرين';
+        runBreathCycle();
+        breathInterval = setInterval(runBreathCycle, 10800);
+      } else {
+        clearInterval(breathInterval);
+        breathOrb.className = 'breath-orb';
+        breathLabel.textContent = 'تنفّسي بهدوء متى ما احتجتي';
+        breathToggleBtn.textContent = '✨ ابدئي التنفس الهادئ';
+      }
+    });
+
+    /* ==========================================================================
+       6. PAGE 2: PURRING CAT INTERACTIONS (EXACT 6 SEQUENTIAL MESSAGES)
+       ========================================================================== */
+    const catStage = document.getElementById('catStage');
+    const catMessageBox = document.getElementById('catMessageBox');
+    const purrCounterEl = document.getElementById('purrCounter');
+    let catMessageIndex = 0;
+
+    const catComfortMessages = [
+      'حتى القطط لما تحس بالضجة بتختار زاوية دافية ترتاح فيها.. حقك تاخدي مساحتك وتهدي',
+      'انا متاكد انك رح تكوني قد كل المشاكل ومتاكد انك ما حتكوني لحالك',
+      'انا واثق فيكي اكثر من كل الناس وفخور فيكي عنهم كلهم وما بجاملك',
+      'انتي افضل شخص بالعالم وافضل صديقة بكل المجرة وافضل واقوى حد بكل حالاتك',
+      'بالمناسبة، هاي افضل واحلى 0.5 ثانية بتاريخ جامعة الإسراء',
+      'بعمرك ما تخافي حد يشوفك او يضحك عليكي صدقيني كلهم ما بسوو كندرتك عنجد'
+    ];
+
+    function petTheCat() {
+      catMessageIndex = (catMessageIndex + 1) % catComfortMessages.length;
+      audio.playCatPurr();
+      catStage.classList.remove('purring');
+      void catStage.offsetWidth;
+      catStage.classList.add('purring');
+
+      purrCounterEl.textContent = `🐾 رسالة ${catMessageIndex + 1} من ${catComfortMessages.length}`;
+      catMessageBox.textContent = catComfortMessages[catMessageIndex];
+      catMessageBox.classList.remove('msg-pop');
+      purrCounterEl.classList.remove('bump');
+      void catMessageBox.offsetWidth;
+      catMessageBox.classList.add('msg-pop');
+      purrCounterEl.classList.add('bump');
+
+      const rect = catStage.getBoundingClientRect();
+      spawnTouchBloom(rect.left + rect.width * 0.45, rect.top + rect.height * 0.45);
+    }
+
+    catStage.addEventListener('click', petTheCat);
+    document.getElementById('petCatBtn').addEventListener('click', petTheCat);
+
+    /* ==========================================================================
+       7. PAGE 3: UNLIMITED INTERACTIVE GARDEN
+       ========================================================================== */
+    const gardenCanvas = document.getElementById('gardenCanvas');
+    const gCtx = gardenCanvas.getContext('2d');
+    const gardenCountBadge = document.getElementById('gardenCountBadge');
+    let plantedFlowers = [];
+    let gardenDirty = true;
+
+    const gardenColorPairs = [
+      ['#ff4d94', '#ffc2e2'],
+      ['#ff69b4', '#ffe0f0'],
+      ['#ff5e62', '#ff9966'],
+      ['#ffd86b', '#fefae0'],
+      ['#b86bff', '#f0d6ff'],
+      ['#5ce1e6', '#d8f8ff'],
+      ['#e63946', '#ffccd5'],
+      ['#f72585', '#ffb3c6'],
+      ['#ff7b54', '#ffd56b'],
+      ['#e07a5f', '#f4f1de'],
+      ['#c77dff', '#f8edeb'],
+      ['#ff4d6d', '#fff0f3']
+    ];
+
+    const flowerVarieties = [
+      'classicTulip',
+      'parrotTulip',
+      'peonyTulip',
+      'babyRose',
+      'babyRoseCluster',
+      'starlightBlossom'
+    ];
+
+    function resizeGardenCanvas() {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      gardenCanvas.width = rect.width * dpr;
+      gardenCanvas.height = rect.height * dpr;
+      gCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      gardenDirty = true;
+    }
+
+    function addGardenFlower(x, y) {
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      const w = rect.width || 500;
+      const h = rect.height || 410;
+      const fx = Math.max(24, Math.min(w - 24, x));
+      const fy = Math.max(36, Math.min(h - 42, y));
+
+      const pal = gardenColorPairs[Math.floor(Math.random() * gardenColorPairs.length)];
+      const variety = flowerVarieties[Math.floor(Math.random() * flowerVarieties.length)];
+
+      plantedFlowers.push({
+        x: fx,
+        y: fy,
+        baseX: fx + (Math.random() - 0.5) * 32,
+        baseY: h,
+        variety,
+        c1: pal[0],
+        c2: pal[1],
+        scale: 0.72 + Math.random() * 0.45,
+        tilt: (Math.random() - 0.5) * 0.42,
+        swayPhase: Math.random() * Math.PI * 2,
+        progress: 0.05
+      });
+
+      gardenCountBadge.textContent = `🌷 عدد الأزهار المزروعة: ${plantedFlowers.length}`;
+      gardenCountBadge.classList.remove('bump');
+      void gardenCountBadge.offsetWidth;
+      gardenCountBadge.classList.add('bump');
+    }
+
+    function renderGarden(time = 0) {
+      if (currentPage !== 2 || document.hidden || (plantedFlowers.length === 0 && !gardenDirty)) {
+        requestAnimationFrame(renderGarden);
+        return;
+      }
+      gardenDirty = false;
+      glowOn = plantedFlowers.length <= 12;
+      const rect = gardenCanvas.parentElement.getBoundingClientRect();
+      const w = rect.width || 500;
+      const h = rect.height || 410;
+      gCtx.clearRect(0, 0, w, h);
+
+      const meadowGrad = gCtx.createLinearGradient(0, h - 48, 0, h);
+      meadowGrad.addColorStop(0, 'rgba(52, 211, 153, 0.04)');
+      meadowGrad.addColorStop(1, 'rgba(52, 211, 153, 0.25)');
+      gCtx.fillStyle = meadowGrad;
+      gCtx.fillRect(0, h - 48, w, 48);
+
+      plantedFlowers.forEach((f) => {
+        if (f.progress < 1) f.progress = Math.min(1, f.progress + 0.085);
+        const breezeOffset = Math.sin(time * 0.0018 + f.swayPhase) * 4.5 * f.progress;
+        const curX = f.baseX + (f.x - f.baseX) * f.progress + breezeOffset;
+        const curY = f.baseY + (f.y - f.baseY) * f.progress;
+
+        gCtx.beginPath();
+        gCtx.moveTo(f.baseX, f.baseY);
+        gCtx.quadraticCurveTo((f.baseX + curX) / 2, (f.baseY + curY) / 2 + 16, curX, curY);
+        gCtx.strokeStyle = 'rgba(110, 231, 183, 0.78)';
+        gCtx.lineWidth = 2.5;
+        gCtx.stroke();
+
+        gCtx.beginPath();
+        gCtx.ellipse((f.baseX + curX) / 2 - 4, (f.baseY + curY) / 2 + 10, 12, 4.5, -0.55, 0, Math.PI * 2);
+        gCtx.fillStyle = 'rgba(52, 211, 153, 0.45)';
+        gCtx.fill();
+
+        switch (f.variety) {
+          case 'classicTulip':
+            drawClassicTulip(gCtx, curX, curY, f.scale * 0.88, f.c1, f.c2, f.tilt, f.progress);
+            break;
+          case 'parrotTulip':
+            drawParrotTulip(gCtx, curX, curY, f.scale * 0.86, f.c1, f.c2, f.tilt, f.progress);
+            break;
+          case 'peonyTulip':
+            drawPeonyTulip(gCtx, curX, curY, f.scale * 0.85, f.c1, f.c2, f.tilt, f.progress);
+            break;
+          case 'babyRose':
+            drawBabyRose(gCtx, curX, curY, 15 * f.scale, f.c1, f.c2, f.progress);
+            break;
+          case 'babyRoseCluster':
+            drawBabyRoseCluster(gCtx, curX, curY, f.scale * 0.88, f.c1, f.c2, f.progress);
+            break;
+          case 'starlightBlossom':
+            drawStarlightBlossom(gCtx, curX, curY, f.scale * 0.9, f.c1, f.c2, f.progress);
+            break;
+        }
+      });
+
+      requestAnimationFrame(renderGarden);
+    }
+
+    gardenCanvas.addEventListener('pointerdown', (e) => {
+      const rect = gardenCanvas.getBoundingClientRect();
+      addGardenFlower(e.clientX - rect.left, e.clientY - rect.top);
+    });
+
+    /* ==========================================================================
+       8. PAGE 4: 6 EMOJI FLIP CARDS (MUSIC CONTINUES UNINTERRUPTED)
+       ========================================================================== */
+    document.querySelectorAll('.flip-card').forEach((card) => {
+      const toggleFlip = () => {
+        card.classList.toggle('flipped');
+        audio.playSoftChime(659.25, 0.04);
+      };
+
+      card.addEventListener('click', toggleFlip);
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggleFlip();
+        }
+      });
+    });
+
+    /* ==========================================================================
+       9. PAGE 5: THE GRAND FINALE (150 DEPTH-LAYERED TULIPS WITH MIST VEILS)
+          - Tulips now bloom GRADUALLY: one every ~10 frames (~25s for all 150),
+            each rising slowly from the bottom edge.
+          - 6 progressive depth layers (25 tulips each) with a subtle twilight
+            mist veil over earlier layers for dreamy depth.
+       ========================================================================== */
+    const finaleCanvas = document.getElementById('finaleCanvas');
+    const fCtx = finaleCanvas.getContext('2d');
+    let finaleActive = false;
+    let finaleTulips = [];
+    let finaleLayers = [[], [], [], [], [], []];
+    let finaleSpawnTimer = 0;
+    const MAX_FINALE_TULIPS = 150;
+    const NUM_DEPTH_LAYERS = 6; // 25 tulips per depth layer -> 150 total
+    const FINALE_SPAWN_EVERY = 10;     // frames between new tulips (was 3)
+    const FINALE_GROW_SPEED = 0.0075;  // slower, softer growth (was 0.016)
+
+    const finalePalette = [
+      ['#ff4d94', '#ffc2e2'], // Neon Rose
+      ['#b86bff', '#f0d6ff'], // Orchid Violet
+      ['#5ce1e6', '#d8f8ff'], // Soft Turquoise
+      ['#ffd86b', '#fff5cc'], // Warm Gold
+      ['#ff5e62', '#ff9966'], // Coral
+      ['#f72585', '#ffb3c6'], // Magenta
+      ['#c77dff', '#f8edeb'], // Lavender
+      ['#e63946', '#ffccd5'], // Crimson
+      ['#ff8fab', '#fff0f3']  // Peach-Pink
+    ];
+
+    function resizeFinaleCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      finaleCanvas.width = window.innerWidth * dpr;
+      finaleCanvas.height = window.innerHeight * dpr;
+      fCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function resetAndStartFinale() {
+      resizeFinaleCanvas();
+      finaleTulips = [];
+      finaleLayers = [[], [], [], [], [], []];
+      finaleSpawnTimer = 0;
+      finaleActive = true;
+    }
+
+    function spawnNextFinaleTulip() {
+      if (finaleTulips.length >= MAX_FINALE_TULIPS) return;
+      const idx = finaleTulips.length;
+      const layer = Math.min(NUM_DEPTH_LAYERS - 1, Math.floor(idx / (MAX_FINALE_TULIPS / NUM_DEPTH_LAYERS)));
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      const pal = finalePalette[idx % finalePalette.length];
+      // Earlier layers grow taller into background; foreground layers frame the lower half gracefully
+      const heightRatio = 0.24 + (1 - layer / NUM_DEPTH_LAYERS) * 0.48 + Math.random() * 0.14;
+      const targetHeight = h * heightRatio;
+      const x = (w * 0.03) + Math.random() * (w * 0.94);
+
+      finaleTulips.push({
+        layer,
+        x,
+        baseX: x + (Math.random() - 0.5) * 45,
+        targetY: h - targetHeight,
+        c1: pal[0],
+        c2: pal[1],
+        scale: 0.62 + (layer / NUM_DEPTH_LAYERS) * 0.42 + Math.random() * 0.16,
+        tilt: (Math.random() - 0.5) * 0.42,
+        swayPhase: Math.random() * Math.PI * 2,
+        progress: 0.02
+      });
+      finaleLayers[layer].push(finaleTulips[finaleTulips.length - 1]);
+    }
+
+    function renderFinale(time = 0) {
+      if (finaleActive) {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        fCtx.clearRect(0, 0, w, h);
+        glowOn = false;
+
+        // Gradually spawn tulips up to 150
+        finaleSpawnTimer++;
+        if (finaleTulips.length < MAX_FINALE_TULIPS && finaleSpawnTimer % FINALE_SPAWN_EVERY === 0) {
+          spawnNextFinaleTulip();
+        }
+
+        // Determine highest active layer currently emerging
+        let highestActiveLayer = 0;
+        finaleTulips.forEach((t) => {
+          if (t.layer > highestActiveLayer) highestActiveLayer = t.layer;
+        });
+
+        // Render layer by layer from back (0) to front (5)
+        for (let l = 0; l <= highestActiveLayer; l++) {
+          const layerTulips = finaleLayers[l];
+
+          layerTulips.forEach((t) => {
+            if (t.progress < 1) {
+              t.progress = Math.min(1, t.progress + FINALE_GROW_SPEED);
+            }
+
+            const sway = Math.sin(time * 0.0015 + t.swayPhase) * 5 * t.progress;
+            const curX = t.baseX + (t.x - t.baseX) * t.progress + sway;
+            const curY = h + (t.targetY - h) * t.progress;
+
+            // Graceful Stem
+            fCtx.beginPath();
+            fCtx.moveTo(t.baseX, h + 6);
+            fCtx.quadraticCurveTo((t.baseX + curX) / 2, (h + curY) / 2 + 22, curX, curY);
+            fCtx.strokeStyle = 'rgba(92, 225, 175, 0.72)';
+            fCtx.lineWidth = 2.4;
+            fCtx.stroke();
+
+            // Soft Leaf
+            fCtx.beginPath();
+            fCtx.ellipse((t.baseX + curX) / 2 - 5, (h + curY) / 2 + 12, 13, 4.5, -0.52, 0, Math.PI * 2);
+            fCtx.fillStyle = 'rgba(72, 199, 142, 0.36)';
+            fCtx.fill();
+
+            // Tulip Blossom
+            drawClassicTulip(fCtx, curX, curY, t.scale, t.c1, t.c2, t.tilt, t.progress);
+          });
+
+          // Apply subtle translucent twilight mist veil over earlier layers whenever newer layers grow forward
+          if (l < highestActiveLayer) {
+            fCtx.fillStyle = 'rgba(11, 7, 21, 0.19)';
+            fCtx.fillRect(0, 0, w, h);
+          }
+        }
+      }
+
+      requestAnimationFrame(renderFinale);
+    }
+
+    /* ==========================================================================
+       10. "NEXT" NAVIGATION (SAME SMOOTH pageEnter TRANSITION AS BEFORE)
+           & 10-SECOND MUSIC FADE-OUT ON PAGE 5
+       ========================================================================== */
+    const navDots = document.querySelectorAll('.nav-dot');
+    const nextBtn = document.getElementById('nextBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtnLabel = document.getElementById('nextBtnLabel');
+    const standardPages = [
+      document.getElementById('page-0'),
+      document.getElementById('page-1'),
+      document.getElementById('page-2'),
+      document.getElementById('page-3')
+    ];
+    const finaleSection = document.getElementById('page-4');
+    let currentPage = 0;
+
+    let isNavigating = false;
+    const PAGE_OUT_MS = 300;
+
+    function navigateToPage(targetIndex) {
+      if (isNavigating || targetIndex === currentPage) return;
+      isNavigating = true;
+
+      const fromIndex = currentPage;
+      const goingBack = targetIndex < fromIndex;
+      const oldEl = fromIndex === 4 ? finaleSection : standardPages[fromIndex];
+
+      currentPage = targetIndex;
+      navDots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentPage);
+      });
+      nextBtnLabel.textContent = currentPage === 4 ? 'من البداية' : 'التالي';
+      prevBtn.disabled = currentPage === 0;
+
+      finaleActive = false;
+      oldEl.classList.add('leaving');
+
+      setTimeout(() => {
+        oldEl.classList.remove('leaving', 'active');
+        standardPages.forEach((sec) => sec.classList.remove('enter-back'));
+
+        if (targetIndex === 4) {
+          // Reveal Grand Finale Page 5
+          finaleSection.classList.add('active');
+          resetAndStartFinale();
+
+          // Trigger the exact 10.0-second gradual music fade-out
+          audio.fadeOutOverTenSeconds();
+        } else {
+          const el = standardPages[targetIndex];
+          if (goingBack) el.classList.add('enter-back');
+          el.classList.add('active');
+
+          if (fromIndex === 4) audio.restartMusic();
+          if (targetIndex === 0) resizeBouquetCanvas();
+          if (targetIndex === 2) resizeGardenCanvas();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        isNavigating = false;
+      }, PAGE_OUT_MS);
+    }
+
+    nextBtn.addEventListener('click', () => {
+      navigateToPage(currentPage < 4 ? currentPage + 1 : 0);
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 0) navigateToPage(currentPage - 1);
+    });
+
+    // Initialize Everything on Load & Resize
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resizeAmbientCanvas();
+        resizeBouquetCanvas();
+        resizeGardenCanvas();
+        if (finaleActive) resizeFinaleCanvas();
+      }, 150);
+    });
+
+    window.addEventListener('load', () => {
+      resizeAmbientCanvas();
+      initBokeh();
+      animateAmbient();
+
+      resizeBouquetCanvas();
+      renderBouquet();
+
+      resizeGardenCanvas();
+      renderGarden();
+
+      resizeFinaleCanvas();
+      renderFinale();
+    });
+  </script>
+</body>
+</html>
